@@ -1,0 +1,5 @@
+# Each project lives in its own GitHub repo
+projects/
+
+# Local tool settings
+.claude/

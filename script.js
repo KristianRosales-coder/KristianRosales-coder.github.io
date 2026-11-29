@@ -1,0 +1,105 @@
+// ===== Theme toggle =====
+const root = document.documentElement;
+const isDark = () =>
+  root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+document.getElementById('themeToggle').addEventListener('click', () => {
+  const next = isDark() ? 'light' : 'dark';
+  root.dataset.theme = next;
+  try { localStorage.setItem('theme', next); } catch (e) {}
+});
+
+// ===== Mobile menu =====
+const navLinks = document.getElementById('navLinks');
+document.getElementById('menuBtn').addEventListener('click', () => navLinks.classList.toggle('open'));
+navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+// ===== Nav border on scroll + active link =====
+const nav = document.getElementById('nav');
+const sections = [...document.querySelectorAll('main section[id]')];
+const links = [...navLinks.querySelectorAll('a[href^="#"]')];
+const onScroll = () => {
+  nav.classList.toggle('scrolled', scrollY > 10);
+  let current = '';
+  sections.forEach(s => { if (scrollY >= s.offsetTop - 120) current = s.id; });
+  if (innerHeight + scrollY >= document.body.scrollHeight - 4) current = sections[sections.length - 1].id;
+  links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + current));
+};
+addEventListener('scroll', onScroll, { passive: true });
+onScroll();
+
+// ===== Reveal on scroll =====
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+// ===== Project filters =====
+document.querySelectorAll('.filter').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const f = btn.dataset.filter;
+    document.querySelectorAll('.project').forEach(p => {
+      p.classList.toggle('hide', f !== 'all' && p.dataset.cat !== f);
+    });
+  });
+});
+
+// ===== Typing terminal =====
+const lines = [
+  '<span class="c"># an AI agent with a job</span>',
+  '<span class="k">from</span> agents <span class="k">import</span> Agent, tools',
+  '',
+  'agent = <span class="f">Agent</span>(',
+  '    role=<span class="s">"Operations assistant"</span>,',
+  '    tools=[tools.email, tools.sheets, tools.crm],',
+  '    guardrails=<span class="s">"human approves sends"</span>,',
+  ')',
+  '',
+  'agent.<span class="f">run</span>(<span class="s">"Triage today\'s inbox"</span>)',
+  '<span class="ok">✓ 42 emails sorted</span>',
+  '<span class="ok">✓ 7 leads logged to CRM</span>',
+  '<span class="ok">✓ 12 replies drafted for review</span>',
+  '<span class="c"># ~2 hours saved today</span>',
+];
+const typed = document.getElementById('typed');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (reduce) {
+  typed.innerHTML = lines.join('\n');
+} else {
+  let li = 0, ci = 0, out = '';
+  // Type characters of the visible text while keeping HTML tags intact
+  const tick = () => {
+    if (li >= lines.length) return;
+    const line = lines[li];
+    if (ci >= line.length) {
+      out += '\n'; li++; ci = 0;
+      typed.innerHTML = out;
+      return setTimeout(tick, 160);
+    }
+    if (line[ci] === '<') {
+      const end = line.indexOf('>', ci);
+      out += line.slice(ci, end + 1); ci = end + 1;
+    } else if (line[ci] === '&') {
+      const end = line.indexOf(';', ci);
+      out += line.slice(ci, end + 1); ci = end + 1;
+    } else {
+      out += line[ci++];
+    }
+    typed.innerHTML = out;
+    setTimeout(tick, 18 + Math.random() * 30);
+  };
+  setTimeout(tick, 500);
+}
+
+// ===== Copy email =====
+const toast = document.getElementById('toast');
+document.getElementById('copyEmail').addEventListener('click', async () => {
+  const email = document.getElementById('emailLink').getAttribute('href').replace('mailto:', '');
+  try { await navigator.clipboard.writeText(email); toast.textContent = 'Email copied'; }
+  catch (e) { toast.textContent = email; }
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 1800);
+});
+
+document.getElementById('year').textContent = new Date().getFullYear();
