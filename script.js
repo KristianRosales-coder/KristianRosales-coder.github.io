@@ -45,6 +45,53 @@ document.querySelectorAll('.filter').forEach(btn => {
   });
 });
 
+
+// ===== Hero intro =====
+// 1) Greeting types in  2) it slides up as the headline opens  3) the word keeps rotating upward
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const hero = document.getElementById('hero');
+const greet = document.getElementById('greetText');
+const rotator = document.getElementById('rotator');
+const WORDS = ['AI agents', 'LLM apps', 'automations', 'chatbots', 'smart prompts'];
+const wait = ms => new Promise(r => setTimeout(r, ms));
+
+function fitRotator(el) { rotator.style.width = Math.ceil(el.getBoundingClientRect().width) + 'px'; }
+
+function startRotator() {
+  let i = 0;
+  fitRotator(rotator.querySelector('.is-current'));
+  setInterval(() => {
+    const current = rotator.querySelector('.is-current');
+    i = (i + 1) % WORDS.length;
+    const next = document.createElement('span');
+    next.className = 'rot-word';
+    next.textContent = WORDS[i];
+    rotator.appendChild(next);
+    next.getBoundingClientRect();           // let the browser place it below first
+    current.classList.replace('is-current', 'is-leaving');
+    next.classList.add('is-current');
+    fitRotator(next);
+    setTimeout(() => current.remove(), 800);
+  }, 2600);
+  addEventListener('resize', () => fitRotator(rotator.querySelector('.is-current')));
+}
+
+async function playIntro() {
+  const text = greet.textContent;
+  if (reduce) { hero.classList.add('greeted', 'opened'); startRotator(); return; }
+  greet.textContent = '';
+  greet.classList.add('typing');
+  await wait(400);
+  for (const ch of text) { greet.textContent += ch; await wait(ch === ' ' ? 70 : 45 + Math.random() * 40); }
+  greet.classList.remove('typing');
+  hero.classList.add('greeted');           // sparkle pops in
+  await wait(900);
+  hero.classList.add('opened');            // greeting moves up, headline rises in
+  await wait(1600);
+  startRotator();
+}
+(document.fonts ? document.fonts.ready : Promise.resolve()).then(playIntro);
+
 // ===== Typing terminal =====
 const lines = [
   '<span class="c"># an AI agent with a job</span>',
@@ -63,7 +110,6 @@ const lines = [
   '<span class="c"># ~2 hours saved today</span>',
 ];
 const typed = document.getElementById('typed');
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 if (reduce) {
   typed.innerHTML = lines.join('\n');
 } else {
@@ -89,7 +135,11 @@ if (reduce) {
     typed.innerHTML = out;
     setTimeout(tick, 18 + Math.random() * 30);
   };
-  setTimeout(tick, 500);
+  // Start typing only when the terminal scrolls into view
+  const termObs = new IntersectionObserver(([e]) => {
+    if (e.isIntersecting) { termObs.disconnect(); setTimeout(tick, 300); }
+  }, { threshold: 0.4 });
+  termObs.observe(typed);
 }
 
 // ===== Copy email =====
