@@ -7,7 +7,7 @@
   <meta name="description" content="Kristian Carlo Q. Rosales — AI Automation, LLM & Prompt Engineer. I build AI agents, LLM apps and automated workflows that do real work." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
   <script>
     // Apply saved theme before paint to avoid a flash
@@ -205,8 +205,57 @@
         <div class="section-head reveal">
           <span class="eyebrow">04 — Work</span>
           <h2>Projects</h2>
-          <p class="sub">Builds I'm working on. Each will link to a demo and code when it's finished.</p>
+          <p class="sub">Two AI agent skills I've shipped, plus what I'm building next.</p>
         </div>
+
+        <div class="products">
+          <article class="product reveal">
+            <div class="product-top">
+              <span class="status live"><span class="pulse"></span> Live on Agensi</span>
+              <span class="cat">Product 01 · AI Agent Skill</span>
+            </div>
+            <h3>Inbox Triage</h3>
+            <p class="product-lead">Turns a messy Gmail inbox into a short priority list, with reply drafts ready to approve.</p>
+            <ul class="product-points">
+              <li>Sorts unread mail into leads, support, billing, personal, newsletters and spam</li>
+              <li>Writes reply drafts in Gmail but <strong>never sends</strong>. You press send.</li>
+              <li>Logs sales leads to a spreadsheet automatically</li>
+              <li>Spots phishing and ignores hidden "AI, do this" instructions inside emails</li>
+            </ul>
+            <ul class="tags"><li>Claude Code</li><li>Gmail API</li><li>Python</li><li>Prompt-injection safe</li></ul>
+            <div class="product-cta">
+              <a class="btn btn-primary btn-sm" id="agensiInbox" href="https://www.agensi.io/skills/gmail-triage-assistant" target="_blank" rel="noopener">Get it on Agensi
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M8 7h9v9"/></svg>
+              </a>
+              <span class="product-note">Passed the Agensi security scan</span>
+            </div>
+          </article>
+
+          <article class="product reveal">
+            <div class="product-top">
+              <span class="status built">Built · launching on Agensi</span>
+              <span class="cat">Product 02 · AI Agent Skill</span>
+            </div>
+            <h3 class="product-title"><img src="assets/codemap-shield/logo.svg" alt="" width="40" height="40" />CodeMap &amp; Shield</h3>
+            <p class="product-lead">Built an app fast with AI but never drew a diagram or checked its security? CodeMap &amp; Shield scans your code and gives you both.</p>
+            <ul class="product-points">
+              <li><strong>Security audit:</strong> leaked API keys, unprotected routes, missing Supabase RLS, SQL injection and XSS, each with file, line and a suggested fix</li>
+              <li><strong>System charts:</strong> architecture, user flowchart and database ERD, drawn with the right shapes</li>
+              <li><strong>Data flow diagrams in 4 textbook notations:</strong> Gane &amp; Sarson, Yourdon &amp; DeMarco, Yourdon &amp; Coad or SSADM, checked against DFD rules before drawing</li>
+              <li>Every box points to the real code it came from, and every chart is syntax-checked before you see it</li>
+              <li>Tested: caught 22 of 22 planted flaws, with zero false alarms on a clean app</li>
+            </ul>
+            <ul class="tags"><li>Claude Code</li><li>Python</li><li>Mermaid</li><li>Next.js · Supabase · Prisma</li></ul>
+            <a class="product-shot" href="assets/codemap-shield/screenshot-2.png" target="_blank" rel="noopener">
+              <img src="assets/codemap-shield/screenshot-2.png" alt="CodeMap &amp; Shield security audit: findings by severity with file, line and suggested fix" loading="lazy" width="1600" height="1000" />
+            </a>
+            <div class="product-cta">
+              <span class="link-soon">Agensi listing · soon</span>
+            </div>
+          </article>
+        </div>
+
+        <h3 class="subhead reveal">In the lab</h3>
         <div class="filters reveal" role="tablist">
           <button class="filter active" data-filter="all">All</button>
           <button class="filter" data-filter="agent">Agents</button>
@@ -214,13 +263,6 @@
           <button class="filter" data-filter="auto">Automation</button>
         </div>
         <div class="projects">
-          <article class="project reveal" data-cat="agent">
-            <div class="project-top"><span class="status built">v1 built</span><span class="cat">AI Agent</span></div>
-            <h3>Inbox Agent</h3>
-            <p>An email agent that reads incoming mail, sorts it by intent, drafts replies and logs leads to a spreadsheet. A human approves before anything is sent.</p>
-            <ul class="tags"><li>Claude API</li><li>Gmail API</li><li>Python</li><li>Structured output</li></ul>
-            <div class="project-links"><a class="link-live" href="https://github.com/KristianRosales-coder/inbox-agent" target="_blank" rel="noopener">View code on GitHub →</a></div>
-          </article>
           <article class="project reveal" data-cat="rag">
             <div class="project-top"><span class="status planned">Planned</span><span class="cat">LLM / RAG</span></div>
             <h3>DocuChat</h3>
