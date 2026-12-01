@@ -318,6 +318,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .subhead { font-size: 20px; margin-bottom: 16px; }
 .product-title { display: flex; align-items: center; gap: 12px; }
 .product-title img { width: 40px; height: 40px; border-radius: 10px; flex: none; }
+.product-title img.logo-lg { width: 56px; height: 56px; border-radius: 12px; }
 .product-shot { display: block; margin: -4px 0 20px; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); }
 .product-shot img { display: block; width: 100%; height: auto; transition: transform .4s; }
 .product-shot:hover img { transform: scale(1.02); }
