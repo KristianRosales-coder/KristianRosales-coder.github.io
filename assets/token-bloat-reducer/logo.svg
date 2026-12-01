@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Token Bloat Reducer logo">
+  <defs>
+    <linearGradient id="tb-tile" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#5b5bf7"/>
+      <stop offset="1" stop-color="#ec4899"/>
+    </linearGradient>
+    <linearGradient id="tb-ink" x1="120" y1="120" x2="420" y2="420" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#4f46e5"/>
+      <stop offset="1" stop-color="#db2777"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="116" fill="url(#tb-tile)"/>
+  <!-- context file -->
+  <path d="M118 104 H294 L350 160 V386 a26 26 0 0 1 -26 26 H144 a26 26 0 0 1 -26 -26 V130 a26 26 0 0 1 26 -26 Z" fill="#ffffff"/>
+  <path d="M294 104 V140 a20 20 0 0 0 20 20 H350" fill="#e4e6f7"/>
+  <!-- lines getting shorter: trimmed context -->
+  <rect x="150" y="180" width="164" height="18" rx="9" fill="#c7cbe8"/>
+  <rect x="150" y="218" width="130" height="18" rx="9" fill="#c7cbe8"/>
+  <rect x="150" y="256" width="96" height="18" rx="9" fill="#c7cbe8"/>
+  <rect x="150" y="294" width="58" height="18" rx="9" fill="url(#tb-ink)"/>
+  <!-- down badge -->
+  <circle cx="360" cy="352" r="74" fill="#ffffff"/>
+  <circle cx="360" cy="352" r="60" fill="url(#tb-ink)"/>
+  <path d="M360 318 V384 M334 360 L360 386 L386 360" fill="none" stroke="#ffffff" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

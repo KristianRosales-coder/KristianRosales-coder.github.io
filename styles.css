@@ -321,7 +321,10 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .product-shot { display: block; margin: -4px 0 20px; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); }
 .product-shot img { display: block; width: 100%; height: auto; transition: transform .4s; }
 .product-shot:hover img { transform: scale(1.02); }
-@media (max-width: 860px) { .products { grid-template-columns: 1fr; } .product { padding: 24px; } }
+.product-wide { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: center; }
+.product-body { display: flex; flex-direction: column; height: 100%; }
+.product-wide .product-shot { margin: 0; }
+@media (max-width: 860px) { .products { grid-template-columns: 1fr; } .product { padding: 24px; } .product-wide { grid-template-columns: 1fr; gap: 20px; } }
 @media (max-width: 1000px) { .projects { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 600px) { .projects { grid-template-columns: 1fr; } }
 
