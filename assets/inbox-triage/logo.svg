@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Inbox Triage logo">
+  <defs>
+    <linearGradient id="it-tile" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#5b5bf7"/>
+      <stop offset="1" stop-color="#06b6d4"/>
+    </linearGradient>
+    <linearGradient id="it-ink" x1="100" y1="140" x2="420" y2="420" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#4f46e5"/>
+      <stop offset="1" stop-color="#0891b2"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="116" fill="url(#it-tile)"/>
+  <!-- envelope -->
+  <rect x="96" y="140" width="300" height="214" rx="30" fill="#ffffff"/>
+  <path d="M120 168 L246 262 L372 168" fill="none" stroke="url(#it-ink)" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- priority bars: sorted high / medium / low -->
+  <circle cx="132" cy="300" r="9" fill="#ef4444"/>
+  <rect x="150" y="293" width="96" height="14" rx="7" fill="#c7cbe8"/>
+  <circle cx="132" cy="328" r="9" fill="#f59e0b"/>
+  <rect x="150" y="321" width="64" height="14" rx="7" fill="#c7cbe8"/>
+  <!-- done badge -->
+  <circle cx="366" cy="344" r="70" fill="#ffffff"/>
+  <circle cx="366" cy="344" r="56" fill="url(#it-ink)"/>
+  <path d="M338 345 l19 19 l35 -38" fill="none" stroke="#ffffff" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
